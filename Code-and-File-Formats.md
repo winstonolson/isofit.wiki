@@ -49,49 +49,49 @@ They generally follow UNIX-like file path conventions.
     installation
   - **input**: (optional) Information about the measurement.
     
-    >   - **measured\_radiance\_file**: The measured radiance at sensor.
-    >     If a text file with the suffix '.txt', this is assumed to be a
-    >     text file with two space-separated columns representing
-    >     wavelength (in nm) and radiance (in uW nm-1 sr-1 cm-2)
-    >     respectively. If the file does not end in '.txt', it is
-    >     treated as an binary data cube of 4 byte floating point values
-    >     in Band Interleaved by Line format. In the case of binary
-    >     files, ISOFIT will determine dimensions based on an
-    >     ENVI-format human readable ASCII header. The header file name
-    >     is the same as the dataset, but with the suffix ".hdr"
-    >     appended.
-    >   - **reference\_reflectance\_file**: (optional) An independent
-    >     measurement of reflectance at the surface used for
-    >     visualization, error reporting, debugging and diagnosis. A
-    >     text file with two space-separated columns representing
-    >     wavelength (in nm) and surface reflectance respectively.
-    >   - **obs\_file**: (optional) Observation geometric metadata. If a
-    >     text file, a list of 12 values, one per line, indicating Path
-    >     length (m), To-sensor azimuth (0 to 360 degrees cw from N),
-    >     To-sensor zenith (0 to 90 degrees from zenith), To-sun azimuth
-    >     (0 to 360 degrees cw from N), To-sun zenith (0 to 90 degrees
-    >     from zenith), Solar phase, Slope, Aspect, Cosine(i), UTC Time,
-    >     and Earth-sun distance (AU). If a binary file, an 11-channel
-    >     Band Interleaved by Line format image containing the same
-    >     quantities, with a detached human readable ENVI-format ASCII
-    >     header. The header file name is the same as the dataset, but
-    >     with the suffix ".hdr" appended.
-    >   - **glt\_file**: (optional) Observation line, column metadata.
-    >     This option is useful for associating spectra in a data cube
-    >     with specific elements of a Focal Plane Array for instrument
-    >     noise and radiometric models. If a text file, a list of 2
-    >     values, one per line, indicating the column and row of the
-    >     rectangular source image for a pushbroom instrument. If a
-    >     binary file, a 2 channel Band Interleaved by Pixel format
-    >     image containing the same quantities, with a detached human
-    >     readable ENVI-format ASCII header. The header file name is the
-    >     same as the dataset, but with the suffix ".hdr" appended.
-    >   - **loc\_file**: (optional) Observation geographic metadata. If
-    >     a text file, a list of 3 values, one per line, indicating the
-    >     latitude, longitude, and elevation (in meters) of the
-    >     corresponding location on the Earth's surface. If a binary
-    >     file, a 3 channel binary data cube in Band Interleaved by
-    >     Pixel format containing the same quantities, with a detached
-    >     human readable ENVI-format ASCII header. The header file name
-    >     is the same as the dataset, but with the suffix ".hdr"
-    >     appended.
+    - **measured\_radiance\_file**: The measured radiance at sensor.
+      If a text file with the suffix '.txt', this is assumed to be a
+      text file with two space-separated columns representing
+      wavelength (in nm) and radiance (in uW nm-1 sr-1 cm-2)
+      respectively. If the file does not end in '.txt', it is
+      treated as an binary data cube of 4 byte floating point values
+      in Band Interleaved by Line format. In the case of binary
+      files, ISOFIT will determine dimensions based on an
+      ENVI-format human readable ASCII header. The header file name
+      is the same as the dataset, but with the suffix ".hdr"
+      appended.
+    - **reference\_reflectance\_file**: (optional) An independent
+      measurement of reflectance at the surface used for
+      visualization, error reporting, debugging and diagnosis. A
+      text file with two space-separated columns representing
+      wavelength (in nm) and surface reflectance respectively.
+    - **obs\_file**: (optional) Observation geometric metadata. If a
+      text file, a list of 12 values, one per line, indicating Path
+      length (m), To-sensor azimuth (0 to 360 degrees cw from N),
+      To-sensor zenith (0 to 90 degrees from zenith), To-sun azimuth
+      (0 to 360 degrees cw from N), To-sun zenith (0 to 90 degrees
+      from zenith), Solar phase, Slope, Aspect, Cosine(i), UTC Time,
+      and Earth-sun distance (AU). If a binary file, an 11-channel
+      Band Interleaved by Line format image containing the same
+      quantities, with a detached human readable ENVI-format ASCII
+      header. The header file name is the same as the dataset, but
+      with the suffix ".hdr" appended.
+    - **glt\_file**: (optional) Observation line, column metadata.
+      This option is useful for associating spectra in a data cube
+      with specific elements of a Focal Plane Array for instrument
+      noise and radiometric models. If a text file, a list of 2
+      values, one per line, indicating the column and row of the
+      rectangular source image for a pushbroom instrument. If a
+      binary file, a 2 channel Band Interleaved by Pixel format
+      image containing the same quantities, with a detached human
+      readable ENVI-format ASCII header. The header file name is the
+      same as the dataset, but with the suffix ".hdr" appended.
+    - **loc\_file**: (optional) Observation geographic metadata. If
+      a text file, a list of 3 values, one per line, indicating the
+      latitude, longitude, and elevation (in meters) of the
+      corresponding location on the Earth's surface. If a binary
+      file, a 3 channel binary data cube in Band Interleaved by
+      Pixel format containing the same quantities, with a detached
+      human readable ENVI-format ASCII header. The header file name
+      is the same as the dataset, but with the suffix ".hdr"
+      appended.
