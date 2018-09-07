@@ -110,7 +110,7 @@ They generally follow UNIX-like file path conventions.
       emissive component of the estimated reflectance, such as sun
       glint or (for example) burnging emissive energy from an active
       fire.
-        -   **algebraic\_inverse\_file**: (optional) The initial solution
+    -   **algebraic\_inverse\_file**: (optional) The initial solution
       to surface reflectance, following similar formatting
       conventions to the estimated reflectance file. This initial
       guess solution is derived from an algebraic inverse of the
