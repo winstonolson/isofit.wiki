@@ -110,7 +110,7 @@ They generally follow UNIX-like file path conventions.
       emissive component of the estimated reflectance, such as sun
       glint or (for example) burnging emissive energy from an active
       fire.
-      -   **algebraic\_inverse\_file**: (optional) The initial solution
+        -   **algebraic\_inverse\_file**: (optional) The initial solution
       to surface reflectance, following similar formatting
       conventions to the estimated reflectance file. This initial
       guess solution is derived from an algebraic inverse of the
@@ -151,14 +151,14 @@ They generally follow UNIX-like file path conventions.
     -   **instrument**: Parameters of the instrument including the
       noise model.
 
-      -   **wavelength\_file**: Instrument spectral sampling. A
+        -   **wavelength\_file**: Instrument spectral sampling. A
         three column space-delimited ASCII file, with columns
         containing channel number, channel center wavelength in
         microns, and Full Width at Half Maximum (FWHM) of the
         Gaussian spectral response function in microns,
         respectively. Currently only Gaussian response functions
         are supported.
-      -   **unknowns**: (optional) Unknown instrument parameters
+        -   **unknowns**: (optional) Unknown instrument parameters
         treated as random variables in the retrieval. Each
         sub-item in this dictionary is either a floating point
         value, in which case it represents the standard
@@ -172,7 +172,7 @@ They generally follow UNIX-like file path conventions.
         channels must match those in the wavelength file
         (above). Unknown parameters are handled as if they were
         additive noise in radiance.
-      -   **integrations**: Integer representing the number of
+        -   **integrations**: Integer representing the number of
         integrations that contribute to this observation. The
         most typical imaging spectroscopy case is 1 for a
         spectrum drawn from a single image pixel, in which case
@@ -180,11 +180,11 @@ They generally follow UNIX-like file path conventions.
         integrations are appropriate for spectra that are
         spatial or downtrack averages, and reduce the total
         noise by the square root of N.
-      -   **SNR**: (optional) The instrument signal to noise
+        -   **SNR**: (optional) The instrument signal to noise
         level, as a single integer. The configuration must
         specify either this value or a noise file (below)
         containing a complete noise model.
-      -   **noise\_file**: (optional) The instrument noise model
+        -   **noise\_file**: (optional) The instrument noise model
         in radiance units (uW nm-1 sr-1 cm-2). This can be
         either a MATLAB-format file (recognized by the ".mat"
         suffix) or a text file (recognized by the ".txt"
@@ -215,7 +215,7 @@ They generally follow UNIX-like file path conventions.
     -   **surface**: (optional) Constant surface, one of several
       surface model options.
 
-      -   **surface\_file**: The basic surface model represents
+        -   **surface\_file**: The basic surface model represents
         the Lambertian-equivalent Hemispherical Directed
         Reflectance Function (HRDF) as a single spectrum, with
         no free parameters (i.e. no surface parameters in the
@@ -237,10 +237,10 @@ They generally follow UNIX-like file path conventions.
       matrices. During each retrieval iteration, it selects the
       component closest to the current state to serve as the prior.
 
-      -   **surface\_file**: The file containing surface model
+        -   **surface\_file**: The file containing surface model
         information. We construct these models using the utility
         "surfmodel.py", described below.
-      -   **selection\_metric**: (optional) The distance metric
+        -   **selection\_metric**: (optional) The distance metric
         used to specify the closest component during the
         retrieval. It can either be "Mahalanobis" (the default)
         or "Euclidean."
@@ -298,22 +298,22 @@ They generally follow UNIX-like file path conventions.
       estimate radiance at sensor. It uses the approximation of a
       uniform Lambertian surface.
 
-      -   **modtran\_directory**: (optional) The path to the
+        -   **modtran\_directory**: (optional) The path to the
         base-level directory of the MODTRAN installation. if not
         specified, isofit will look for the installation
         location in the MODTRAN\_DIR environment variable.
-      -   **lut\_path**: The path to a directory for caching
+        -   **lut\_path**: The path to a directory for caching
         radiative transfer results from MODTRAN runs.
-      -   **aerosol\_template\_file**: The path to a MODTRAN
+        -   **aerosol\_template\_file**: The path to a MODTRAN
         configuration file template used for custom aerosol
         models. This option is still experimental.
-      -   **aerosol\_model\_file**: The path to a custom aerosol
+        -   **aerosol\_model\_file**: The path to a custom aerosol
         model specifying single scattering absorption and total
         extinction coefficients for one or more aerosol types at
         specific reference wavelengths. This option is still
         experimental.
-      -   **wl2flt\_exe**: A vestigial option, no longer used.
-      -   **modtran\_template\_file**: The path to a template
+        -   **wl2flt\_exe**: A vestigial option, no longer used.
+        -   **modtran\_template\_file**: The path to a template
         MODTRAN 6.0 JSON configuration file. This should ideally
         be a complete configuration with an atmosphere and
         viewing geometry appropriate for the measured spectrum.
@@ -322,7 +322,7 @@ They generally follow UNIX-like file path conventions.
         configuration templates in the examples/ subdirectory.
         Any free parameters specified in the "statevector" field
         will be retrieved during ISOFIT's inversion.
-      -   **domain**: A dictionary containing three key-element
+        -   **domain**: A dictionary containing three key-element
         pairs: "start", the starting wavelength over which
         MODTRAN radiative transfer should be calculated; "end",
         the ending wavelength; and "step", the spectral sampling
