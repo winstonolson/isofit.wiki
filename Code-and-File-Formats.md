@@ -4,33 +4,35 @@ to run the examples. The top level ISOFIT script is found in
 isofit/isofit.py - it takes only a single argument, the path to a
 configuration file. You can run it with the syntax:
 
-``` sourceCode bash
+``` {.sourceCode .bash}
 python3 surfmodel.py <configuration_file.json>
 ```
 
-## Explanation of Python Files
+Explanation of Python Files
+---------------------------
 
 The main ISOFIT codebase is located in the top-level "isofit/"
 directory. In this directory you will find the following:
 
-  - isofit.py - Top level executable used to perform surface and
+-   isofit.py - Top level executable used to perform surface and
     atmosphere fitting on individual spectra or imaging spectroscopy
     data cubes.
-  - inverse.py - Inversion via Rodgers et al. optimal estimation.
-  - inverse\_mcmc.py - Markov Chain Monte Carlo samples from the
+-   inverse.py - Inversion via Rodgers et al. optimal estimation.
+-   inverse\_mcmc.py - Markov Chain Monte Carlo samples from the
     posterior distribution.
-  - forward.py - Forward model that calculates radiance at sensor from a
+-   forward.py - Forward model that calculates radiance at sensor from a
     state vector.
-  - geometry.py - Geometry metadata for a single spectrum.
-  - instrument.py - Instrument model including noise models.
-  - [rt]()\*.py - Different radiative transfer options.
-  - [surf]()\*.py - Different surface model options suitable for water
+-   geometry.py - Geometry metadata for a single spectrum.
+-   instrument.py - Instrument model including noise models.
+-   [rt]()\*.py - Different radiative transfer options.
+-   [surf]()\*.py - Different surface model options suitable for water
     and land spectra
-  - common.py - Shared functions
-  - sunposition.py - A third-party addition authored separately and
+-   common.py - Shared functions
+-   sunposition.py - A third-party addition authored separately and
     included here for convenience (MIT License)
 
-## ISOFIT Configuration Files
+ISOFIT Configuration Files
+--------------------------
 
 Each example spectrum requires a well-formatted JSON configuration file
 in order to run properly. Several example configuration files have been
@@ -45,11 +47,11 @@ representation, or as individual spectra as ASCII-format text files
 configuration directory unless they begin with the root directory '/.'
 They generally follow UNIX-like file path conventions.
 
-  - **ISOFIT\_BASE**: Path to the root directory of the isofit
+-   **ISOFIT\_BASE**: Path to the root directory of the isofit
     installation
-  - **input**: (optional) Information about the measurement.
-    
-    - **measured\_radiance\_file**: The measured radiance at sensor.
+-   **input**: (optional) Information about the measurement.
+
+  -   **measured\_radiance\_file**: The measured radiance at sensor.
       If a text file with the suffix '.txt', this is assumed to be a
       text file with two space-separated columns representing
       wavelength (in nm) and radiance (in uW nm-1 sr-1 cm-2)
@@ -60,12 +62,12 @@ They generally follow UNIX-like file path conventions.
       ENVI-format human readable ASCII header. The header file name
       is the same as the dataset, but with the suffix ".hdr"
       appended.
-    - **reference\_reflectance\_file**: (optional) An independent
+  -   **reference\_reflectance\_file**: (optional) An independent
       measurement of reflectance at the surface used for
       visualization, error reporting, debugging and diagnosis. A
       text file with two space-separated columns representing
       wavelength (in nm) and surface reflectance respectively.
-    - **obs\_file**: (optional) Observation geometric metadata. If a
+  -   **obs\_file**: (optional) Observation geometric metadata. If a
       text file, a list of 12 values, one per line, indicating Path
       length (m), To-sensor azimuth (0 to 360 degrees cw from N),
       To-sensor zenith (0 to 90 degrees from zenith), To-sun azimuth
@@ -76,7 +78,7 @@ They generally follow UNIX-like file path conventions.
       quantities, with a detached human readable ENVI-format ASCII
       header. The header file name is the same as the dataset, but
       with the suffix ".hdr" appended.
-    - **glt\_file**: (optional) Observation line, column metadata.
+  -   **glt\_file**: (optional) Observation line, column metadata.
       This option is useful for associating spectra in a data cube
       with specific elements of a Focal Plane Array for instrument
       noise and radiometric models. If a text file, a list of 2
@@ -86,7 +88,7 @@ They generally follow UNIX-like file path conventions.
       image containing the same quantities, with a detached human
       readable ENVI-format ASCII header. The header file name is the
       same as the dataset, but with the suffix ".hdr" appended.
-    - **loc\_file**: (optional) Observation geographic metadata. If
+  -   **loc\_file**: (optional) Observation geographic metadata. If
       a text file, a list of 3 values, one per line, indicating the
       latitude, longitude, and elevation (in meters) of the
       corresponding location on the Earth's surface. If a binary
@@ -95,9 +97,10 @@ They generally follow UNIX-like file path conventions.
       human readable ENVI-format ASCII header. The header file name
       is the same as the dataset, but with the suffix ".hdr"
       appended.
-  - **output**:
-    
-    - **estimated\_reflectance\_file**: (optional) Retrieved surface
+
+-   **output**:
+
+  -   **estimated\_reflectance\_file**: (optional) Retrieved surface
       reflectance. In text mode, this is assumed to be an ASCII
       format file with two space-separated columns representing
       wavelength (in nm) and Lambertian-equivalent surface
@@ -107,23 +110,23 @@ They generally follow UNIX-like file path conventions.
       emissive component of the estimated reflectance, such as sun
       glint or (for example) burnging emissive energy from an active
       fire.
-    - **algebraic\_inverse\_file**: (optional) The initial solution
+  -   **algebraic\_inverse\_file**: (optional) The initial solution
       to surface reflectance, following similar formatting
       conventions to the estimated reflectance file. This initial
       guess solution is derived from an algebraic inverse of the
       radiance spectrum, based on atmosphere parameters derived from
       heuristics and properties of the radiance spectrum such as
       continuum-interpolated band ratios.
-    - **modeled\_radiance\_file**: (optional) The model prediction
+  -   **modeled\_radiance\_file**: (optional) The model prediction
       of radiance at sensor, following the same formatting as the
       input radiance measurement. The difference between the two is
       the residual fitting error.
-    - **data\_dump\_file**: (optional) A MATLAB-format file, which
+  -   **data\_dump\_file**: (optional) A MATLAB-format file, which
       contiains a great deal of diagnostic data on the inversion
       solution near the final state, including the posterior
       uncerainties, partial derivatives of the error function, Clive
       Rodgers-esque "Averaging Kernels," et cetera.
-    - **posterior\_errors\_file**: (optional) Posterior predicted
+  -   **posterior\_errors\_file**: (optional) Posterior predicted
       uncertaintyat the retrieval location. In text mode, a single
       column ASCII-formatted file containing the marginal standard
       deviations, with one state vector element per line. For binary
@@ -132,30 +135,30 @@ They generally follow UNIX-like file path conventions.
       size and one marginal standard deviation per channel. If you
       desire the full covariance, use the matrix "S\_hat" embedded
       in the "data\_dump\_file" above.
-    - **estimated\_state\_file**: (optional) Posterior predicted
+  -   **estimated\_state\_file**: (optional) Posterior predicted
       state vector. In text mode, a single column ASCII-formatted
       file containing one state vector element per line. For binary
       mode, a binary file with similar spatial dimensions as the
       input cube, but a number of channels equal to the state vector
       size and one state vector element per channel. Similar to the
       vector "x" embedded in the "data\_dump\_file" above.
-    - **plot\_directory**: (optional) A path to a directory that, if
+  -   **plot\_directory**: (optional) A path to a directory that, if
       specified, will fill with diagnostic images showing radiance
       fits and reflectance retrievals - one per iteration.
 
-  - **forward\_model**: Parameters of the forward model.
-    
-    - **instrument**: Parameters of the instrument including the
+-   **forward\_model**: Parameters of the forward model.
+
+  -   **instrument**: Parameters of the instrument including the
       noise model.
-      
-      - **wavelength\_file**: Instrument spectral sampling. A
+
+    -   **wavelength\_file**: Instrument spectral sampling. A
         three column space-delimited ASCII file, with columns
         containing channel number, channel center wavelength in
         microns, and Full Width at Half Maximum (FWHM) of the
         Gaussian spectral response function in microns,
         respectively. Currently only Gaussian response functions
         are supported.
-      - **unknowns**: (optional) Unknown instrument parameters
+    -   **unknowns**: (optional) Unknown instrument parameters
         treated as random variables in the retrieval. Each
         sub-item in this dictionary is either a floating point
         value, in which case it represents the standard
@@ -169,7 +172,7 @@ They generally follow UNIX-like file path conventions.
         channels must match those in the wavelength file
         (above). Unknown parameters are handled as if they were
         additive noise in radiance.
-      - **integrations**: Integer representing the number of
+    -   **integrations**: Integer representing the number of
         integrations that contribute to this observation. The
         most typical imaging spectroscopy case is 1 for a
         spectrum drawn from a single image pixel, in which case
@@ -177,59 +180,224 @@ They generally follow UNIX-like file path conventions.
         integrations are appropriate for spectra that are
         spatial or downtrack averages, and reduce the total
         noise by the square root of N.
-      - **SNR**: (optional) The instrument signal to noise
+    -   **SNR**: (optional) The instrument signal to noise
         level, as a single integer. The configuration must
         specify either this value or a noise file (below)
         containing a complete noise model.
-      - **noise\_file**: (optional) The instrument noise model in radiance
-        units (uW nm-1 sr-1 cm-2). This can be either a MATLAB-format file
-        (recognized by the ".mat" suffix) or a text file (recognized by
-        the ".txt" suffix). Text files represent the signal-dependent
-        uncertainty in radiance measurements due to photon noise, dark
-        current, and read noise effects. The effects are taken to be
-        independent in each channel. The file is formatted as a five
-        column space-separated ASCII text file, with one row per
-        instrument channel. The first column represents instrument
-        wavelength in nanometers. The second, third, and fourth columns
-        represent instrument noise model coefficients a, b, and c for that
-        channel. These coefficients relate the observed radiance L to the
-        noise-equivalent change in radiance NEdL via the expression: NEdL
-        = (a \* sqrt(b+L) + c). NEdL is a standard deviation. The fourth
-        column represents the Root Mean Squared Error of the model itself,
-        based on the fit to calibration data. The fourth column is a
-        helpful diagnostic, but ISOFIT ignores it. If the noise file is a
-        MATLAB file, it represents the noise as covariances across
-        channels, calculated independently for in each column of a
-        pushbroom instrument. It contains three fields: "bands", the
-        number of instrument bands, "columns", the number of pushbroom
-        columns, and "covariances", a three-dimensional array of
-        covariances sized \[columns x bands x bands\].
+    -   **noise\_file**: (optional) The instrument noise model
+        in radiance units (uW nm-1 sr-1 cm-2). This can be
+        either a MATLAB-format file (recognized by the ".mat"
+        suffix) or a text file (recognized by the ".txt"
+        suffix). Text files represent the signal-dependent
+        uncertainty in radiance measurements due to photon
+        noise, dark current, and read noise effects. The effects
+        are taken to be independent in each channel. The file is
+        formatted as a five column space-separated ASCII text
+        file, with one row per instrument channel. The first
+        column represents instrument wavelength in nanometers.
+        The second, third, and fourth columns represent
+        instrument noise model coefficients a, b, and c for that
+        channel. These coefficients relate the observed radiance
+        L to the noise-equivalent change in radiance NEdL via
+        the expression: NEdL = (a \* sqrt(b+L) + c). NEdL is a
+        standard deviation. The fourth column represents the
+        Root Mean Squared Error of the model itself, based on
+        the fit to calibration data. The fourth column is a
+        helpful diagnostic, but ISOFIT ignores it. If the noise
+        file is a MATLAB file, it represents the noise as
+        covariances across channels, calculated independently
+        for in each column of a pushbroom instrument. It
+        contains three fields: "bands", the number of instrument
+        bands, "columns", the number of pushbroom columns, and
+        "covariances", a three-dimensional array of covariances
+        sized \[columns x bands x bands\].
+		 
+  -   **surface**: (optional) Constant surface, one of several
+      surface model options.
 
-    - **surface**: (optional) Constant surface, one of several surface
-      model options.
-        
-      - **surface\_file**: The basic surface model represents the
-        Lambertian-equivalent Hemispherical Directed Reflectance
-        Function (HRDF) as a single spectrum, with no free
-        parameters (i.e. no surface parameters in the state vector).
-        This is useful for simulations with the "simulation mode"
-        described above, or for retrieving atmospheric parameters
-        over a known surface. A two-column space delimited ASCII
-        text file with columns representing wavelength (in
-        nanometers) and reflectance.
+    -   **surface\_file**: The basic surface model represents
+        the Lambertian-equivalent Hemispherical Directed
+        Reflectance Function (HRDF) as a single spectrum, with
+        no free parameters (i.e. no surface parameters in the
+        state vector). This is useful for simulations with the
+        "simulation mode" described above, or for retrieving
+        atmospheric parameters over a known surface. A
+        two-column space delimited ASCII text file with columns
+        representing wavelength (in nanometers) and reflectance.
 
-    - **multicomponent\_surface**: (optional) A surface model composed
-        of one or more multivariate Gaussian components. The reflectance
-        measurement for each channel is a separate element in the surface
-        state vector, so there is one free parameter in the retrieval
-        associated with each instrument channel. For more information on
-        the multicomponent surface option, see the chapter on surfmodel.py
-        below - this is the utility we use to generate the model. In
-        brief, it represents the surface prior as a collection of
-        multivariate Gaussian means and covariance matrices. During each
-        retrieval iteration, it selects the component closest to the
-        current state to serve as the prior.
-        
-      - **surface\_file**: The file containing surface model
-      information. We construct these models using the utility
-      "surfmodel.py", described below.
+  -   **multicomponent\_surface**: (optional) A surface model
+      composed of one or more multivariate Gaussian components. The
+      reflectance measurement for each channel is a separate element
+      in the surface state vector, so there is one free parameter in
+      the retrieval associated with each instrument channel. For
+      more information on the multicomponent surface option, see the
+      chapter on surfmodel.py below - this is the utility we use to
+      generate the model. In brief, it represents the surface prior
+      as a collection of multivariate Gaussian means and covariance
+      matrices. During each retrieval iteration, it selects the
+      component closest to the current state to serve as the prior.
+
+    -   **surface\_file**: The file containing surface model
+        information. We construct these models using the utility
+        "surfmodel.py", described below.
+    -   **selection\_metric**: (optional) The distance metric
+        used to specify the closest component during the
+        retrieval. It can either be "Mahalanobis" (the default)
+        or "Euclidean."
+
+  -   **glint\_surface**: (optional) A multicomponent surface model
+      with one extra free parameter for specular sun glint. Sun
+      glint is taken to be a spectrally-uniform additive reflectance
+      contribution of unknown magnitude. The glint\_surface model
+      includes all of the same options as the
+      multicomponent\_surface model. It reports the glint-free
+      Lambertian spectrum in output products. The surface glint is
+      initialized to zero, unless the first guess reflectance
+      estimate has a near infrared magnitude smaller than 5%, in
+      which case ISOFIT presumes we are looking at a water pixel
+      where the entire contribution is due only to glint (water
+      absorbs strongly in the infrared). In that case, ISOFIT
+      initializes the glint level to the magnitude of the
+      scattering-corrected near infrared reflectance.
+  -   **iop\_surface**: (optional) A surface model for open water
+      spectra, which parameterizes water-leaving reflectance using
+      the a bio-optical model of Z. P. Lee, et al (Applied Optics
+      41, 2002). It includes six parameters related to CDOM
+      absorption, backscatter, the wavelength dependence of
+      particulate backscatter, chlorophyll absorption, sun glint,
+      and the degree of Solar Induced Fluorescence (SIF). Sunglint
+      is removed during the retrieval; It reports the glint-free
+      Lambertian spectrum in output products. This model is still
+      experimental - users beware!
+  -   **emissive\_surface**: (optional) A multicomponent surface
+      model that permits an emissive contribution from fractional
+      coverage by a hot black body, as in the case of an active
+      fire. The state vector is the same as the multicomponent
+      model, but with two additional free parameters corresponding
+      to the black body fracitontemperature and for open water
+      spectra, which parameterizes water-leaving reflectance using
+      the a bio-optical model of Z. P. Lee, et al (Applied Optics
+      41, 2002). It includes six parameters related to CDOM
+      absorption, backscatter, the wavelength dependence of
+      particulate backscatter, chlorophyll absorption, sun glint,
+      and the degree of Solar Induced Fluorescence (SIF). Sunglint
+      is removed during the retrieval; It reports the glint-free
+      Lambertian spectrum in output products. This model is still
+      highly experimental - users beware!
+  -   **modtran\_radiative\_transfer**: One of several radiative
+      transfer model options to describe atmospehric effects. It
+      requires an installation of MODTRAN 6.0. It functions via a
+      lookup table caching strategy, starting from a user-supplied
+      template but swapping in alternative values for the free
+      atmospheric parameters and variable geometric parameters to
+      fill in a grid of lookup table instances. For each run, it
+      calculates optical constants such as the two-path atmospheric
+      tranmsission (combining direct and diffuse), the path
+      radiance, and the spherical albedo at the surface. These are
+      cached in the lookup table and interpolated at runtime to
+      estimate radiance at sensor. It uses the approximation of a
+      uniform Lambertian surface.
+
+    -   **modtran\_directory**: (optional) The path to the
+        base-level directory of the MODTRAN installation. if not
+        specified, isofit will look for the installation
+        location in the MODTRAN\_DIR environment variable.
+    -   **lut\_path**: The path to a directory for caching
+        radiative transfer results from MODTRAN runs.
+    -   **aerosol\_template\_file**: The path to a MODTRAN
+        configuration file template used for custom aerosol
+        models. This option is still experimental.
+    -   **aerosol\_model\_file**: The path to a custom aerosol
+        model specifying single scattering absorption and total
+        extinction coefficients for one or more aerosol types at
+        specific reference wavelengths. This option is still
+        experimental.
+    -   **wl2flt\_exe**: A vestigial option, no longer used.
+    -   **modtran\_template\_file**: The path to a template
+        MODTRAN 6.0 JSON configuration file. This should ideally
+        be a complete configuration with an atmosphere and
+        viewing geometry appropriate for the measured spectrum.
+        The surface should be the zero-percent (totally
+        absorbing) option. For examples, see the MODTRAN
+        configuration templates in the examples/ subdirectory.
+        Any free parameters specified in the "statevector" field
+        will be retrieved during ISOFIT's inversion.
+    -   **domain**: A dictionary containing three key-element
+        pairs: "start", the starting wavelength over which
+        MODTRAN radiative transfer should be calculated; "end",
+        the ending wavelength; and "step", the spectral sampling
+        of the radiative transfer calculations. This interval
+        should be broader than the wavelength range of the
+        instrument to account for the spectral response
+        functions, which extend beyond the extreme channels.
+
+  -   **statevector**: A dictionary of name-value pairs, one per
+      free atmospheric parameter. With just a few exceptions,
+      perameter names should be string values equivalent to their
+      names in the MODTRAN 6.0 JSON configuration file format, and
+      the configuration template file. For example, use the string
+      "H2OSTR" to specify the column water vapor abundance. One
+      exception to this rule is aerosol optical depth, which is
+      treated by MODTRAN as a visibility but by ISOFIT as an aerosol
+      optical thickness (AOT) at 550 nm. If you wish to retrieve
+      aerosol thickness, use the state vector element "AOT550," and
+      ISOFIT will do this translation internally. The state vector
+      elements are each associated with a dictionary of three
+      values: "bounds", a list containing the smallest and largest
+      legal value for that parameter; "scale", a scaling factor
+      representing a typical prior standard deviation; and "init",
+      the intitial value that should be used that also becomes the
+      prior mean. The bounds should be the same as, or more
+      restricted than, the interval covered by the lookup table grid
+      "lut\_grid."
+  -   **lut\_grid**: A dictionary of key-value pairs, one per
+      dimension in the lookup table. There should be one entry for
+      each free parameter in the state vector, and one entry for any
+      variable geometric parameter. Each parameter string maps to a
+      list of numerical grid point values that form that dimension
+      of the lookup table. Geometric parameters that can vary
+      include: OBSZEN for the observer zenith angle, and TRUEAZ for
+      the true azimuth parameter. Variable atmospheric parameters
+      are generally not retrieved as free parameters; instead, they
+      are set on a per-spectrum basis based on geometric information
+      in the input file block.
+  -   **unknowns**: A list of any unknown atmospheric parameters,
+      which are treated as random variables in the uncertainty
+      accounting. An example includes "H2O\_ABSCO", the absorption
+      coefficient of water vapor, which is specified as a numerical
+      standard deviation.
+
+-   **inversion**: (optional) The inverse model. Not needed for
+    simulation mode.
+
+  -   **windows**: A list of lists; each sublist is a two-element
+      pair of wavelength values (in nanometers) representing the
+      beginning and end of a retrieval interval. These intervals are
+      used for calculating the model fit to the measurement. For
+      Visible/Shortwave Infrared (VSWIR) spectra we recommend
+      specifying disjoint windows that span most of the measruement
+      but avoid the deepest, opaque atmospheric absorption features
+      that do not contain significant signal.
+
+-   **mcmc\_inversion**: (optional) A Markov Chain Monte Carlo (MCMC)
+    sampler alternative to the standard conjugate gradient inverse
+    model. It includes all those fields, and uses the conjugate gradient
+    solution as its initial sample. It then draws samples using a
+    Metropolis/Hastings MCMC strategy. Its proposal distribution is the
+    posterior uncertainty of the conjugate gradient solution. It does
+    not currently enforce parameter bounds! If using this inversion
+    approach, the invert() function returns an array of state vector
+    samples. Investigators should exclude samples from an initial
+    "burn-in" period at the beginning of the simulation.
+
+  -   **iterations**: (optional) The total number of iterations.
+      Default is 10000.
+  -   **regularizer**: (optional) A small quantity added to the
+      prior diagonal for numerical stability. Default is 1e-3 which
+      could be too large.
+  -   **proposal\_scaling**: (optional) Narrower or wider proposal
+      distributions can increase or reduce Metropolis/Hastings
+      acceptance rates. The proposal distribution is scaled by this
+      value. The default is 0.01
+  -   **verbose** (optional): Print information from each iteration.
+      Default is true.
