@@ -77,10 +77,73 @@ pip install isofit
 This will install the "isofit" package into your environment as well as
 its dependencies.
 
-## Quick Start using MODTRAN 6.0
+# Quick Start using MODTRAN 6.0
 
 This quick start presumes that you have an installation of the MODTRAN
 6.0 radiative transfer model. This is the preferred radiative transfer
 option if available, though we have also included an interface to the
 open source LibRadTran RT code. Other open source options and neural
 network emulators will be integrated in the future.
+
+1.  Configure your environment with the variables ISOFIT\_BASE pointing
+    to the base checkout directory of ISOFIT, and also MODTRAN\_DIR
+    pointing to the base MODTRAN 6.0 directory.
+2.  Run the following code
+
+<!-- end list -->
+
+``` sourceCode 
+cd examples/20171108_Pasadena
+./run_examples_modtran.sh
+```
+
+3.  This will build a surface model and run the retrieval. The default
+    example uses a lookup table approximation, and the code should
+    recognize that the tables do not currently exist. It will call
+    MODTRAN to rebuild them, which will take a few minutes.
+4.  Look for output data in examples/20171108\_Pasadena/output/. Each
+    retrieval writes diagnostic images to
+    examples/20171108\_Pasadena/images/ as it runs.
+
+# Quick Start with LibRadTran 2.0.x
+
+This quick start presumes that you have an installation of the open
+source libRadTran radiative transfer model
+(<span class="title-ref">LibRadTran
+\<http://www.libradtran.org/doku.php\></span>)\_ . We have tested with
+the 2.0.2 release. You will need the "REPTRAN" absorption
+parameterization - follow the instructions on the libradtran
+installation page to get that data.
+
+1.  Configure your environment with the variables ISOFIT\_BASE pointing
+    to the base checkout directory of ISOFIT, and also LIBRADTRAN\_DIR
+    pointing to the base libRadTran directory.
+2.  Run the following code
+
+<!-- end list -->
+
+``` sourceCode 
+cd examples/20171108_Pasadena
+./run_example_libradtran.sh
+```
+
+3.  This will build a surface model and run the retrieval. The default
+    example uses a lookup table approximation, and the code should
+    recognize that the tables do not currently exist. It will call
+    libRadTran to rebuild them, which will take a few minutes.
+4.  Look for output data in examples/20171108\_Pasadena/output/.
+    Diagnostic images are written to
+    examples/20171108\_Pasadena/images/.
+
+# Additional Installation Info for Mac OSX
+
+1.  Install the command-line compiler
+
+<!-- end list -->
+
+``` sourceCode 
+xcode-select --install
+```
+
+2.  Download the python3 installer from
+    <https://www.python.org/downloads/mac-osx/>
