@@ -1,3 +1,4 @@
+# Version 0.4
 *August 30, 2018*
 
 We are very excited to share this release of ISOFIT with the community\!
