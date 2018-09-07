@@ -142,3 +142,42 @@ They generally follow UNIX-like file path conventions.
     - **plot\_directory**: (optional) A path to a directory that, if
       specified, will fill with diagnostic images showing radiance
       fits and reflectance retrievals - one per iteration.
+
+  - **forward\_model**: Parameters of the forward model.
+    
+    - **instrument**: Parameters of the instrument including the
+      noise model.
+      
+      - **wavelength\_file**: Instrument spectral sampling. A
+        three column space-delimited ASCII file, with columns
+        containing channel number, channel center wavelength in
+        microns, and Full Width at Half Maximum (FWHM) of the
+        Gaussian spectral response function in microns,
+        respectively. Currently only Gaussian response functions
+        are supported.
+      - **unknowns**: (optional) Unknown instrument parameters
+        treated as random variables in the retrieval. Each
+        sub-item in this dictionary is either a floating point
+        value, in which case it represents the standard
+        deviation of the unknown parameter that manifests as
+        additional uniform radiance noise in every channel, or a
+        filename, in which case it represents the path to a two
+        column space separated ASCII text file. The text file is
+        assumed to have two columns with the first representing
+        wavelength and the second representing the standard
+        deviation of the unknown parameter in that channel. The
+        channels must match those in the wavelength file
+        (above). Unknown parameters are handled as if they were
+        additive noise in radiance.
+      - **integrations**: Integer representing the number of
+        integrations that contribute to this observation. The
+        most typical imaging spectroscopy case is 1 for a
+        spectrum drawn from a single image pixel, in which case
+        the instrument noise model is applied directly. Multiple
+        integrations are appropriate for spectra that are
+        spatial or downtrack averages, and reduce the total
+        noise by the square root of N.
+      - **SNR**: (optional) The instrument signal to noise
+        level, as a single integer. The configuration must
+        specify either this value or a noise file (below)
+        containing a complete noise model.
