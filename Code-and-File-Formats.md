@@ -51,7 +51,7 @@ They generally follow UNIX-like file path conventions.
     installation
 -   **input**: (optional) Information about the measurement.
 
-  -   **measured\_radiance\_file**: The measured radiance at sensor.
+    -   **measured\_radiance\_file**: The measured radiance at sensor.
       If a text file with the suffix '.txt', this is assumed to be a
       text file with two space-separated columns representing
       wavelength (in nm) and radiance (in uW nm-1 sr-1 cm-2)
