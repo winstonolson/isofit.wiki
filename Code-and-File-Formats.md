@@ -181,3 +181,26 @@ They generally follow UNIX-like file path conventions.
         level, as a single integer. The configuration must
         specify either this value or a noise file (below)
         containing a complete noise model.
+      - **noise\_file**: (optional) The instrument noise model in radiance
+        units (uW nm-1 sr-1 cm-2). This can be either a MATLAB-format file
+        (recognized by the ".mat" suffix) or a text file (recognized by
+        the ".txt" suffix). Text files represent the signal-dependent
+        uncertainty in radiance measurements due to photon noise, dark
+        current, and read noise effects. The effects are taken to be
+        independent in each channel. The file is formatted as a five
+        column space-separated ASCII text file, with one row per
+        instrument channel. The first column represents instrument
+        wavelength in nanometers. The second, third, and fourth columns
+        represent instrument noise model coefficients a, b, and c for that
+        channel. These coefficients relate the observed radiance L to the
+        noise-equivalent change in radiance NEdL via the expression: NEdL
+        = (a \* sqrt(b+L) + c). NEdL is a standard deviation. The fourth
+        column represents the Root Mean Squared Error of the model itself,
+        based on the fit to calibration data. The fourth column is a
+        helpful diagnostic, but ISOFIT ignores it. If the noise file is a
+        MATLAB file, it represents the noise as covariances across
+        channels, calculated independently for in each column of a
+        pushbroom instrument. It contains three fields: "bands", the
+        number of instrument bands, "columns", the number of pushbroom
+        columns, and "covariances", a three-dimensional array of
+        covariances sized \[columns x bands x bands\].
