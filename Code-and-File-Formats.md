@@ -95,3 +95,50 @@ They generally follow UNIX-like file path conventions.
       human readable ENVI-format ASCII header. The header file name
       is the same as the dataset, but with the suffix ".hdr"
       appended.
+  - **output**:
+    
+    - **estimated\_reflectance\_file**: (optional) Retrieved surface
+      reflectance. In text mode, this is assumed to be an ASCII
+      format file with two space-separated columns representing
+      wavelength (in nm) and Lambertian-equivalent surface
+      reflectance. If the input radiance is a binary file, this will
+      also be a binary file of similar dimensions and formatting.
+      Note that the reflectance does not include any specular or
+      emissive component of the estimated reflectance, such as sun
+      glint or (for example) burnging emissive energy from an active
+      fire.
+    - **algebraic\_inverse\_file**: (optional) The initial solution
+      to surface reflectance, following similar formatting
+      conventions to the estimated reflectance file. This initial
+      guess solution is derived from an algebraic inverse of the
+      radiance spectrum, based on atmosphere parameters derived from
+      heuristics and properties of the radiance spectrum such as
+      continuum-interpolated band ratios.
+    - **modeled\_radiance\_file**: (optional) The model prediction
+      of radiance at sensor, following the same formatting as the
+      input radiance measurement. The difference between the two is
+      the residual fitting error.
+    - **data\_dump\_file**: (optional) A MATLAB-format file, which
+      contiains a great deal of diagnostic data on the inversion
+      solution near the final state, including the posterior
+      uncerainties, partial derivatives of the error function, Clive
+      Rodgers-esque "Averaging Kernels," et cetera.
+    - **posterior\_errors\_file**: (optional) Posterior predicted
+      uncertaintyat the retrieval location. In text mode, a single
+      column ASCII-formatted file containing the marginal standard
+      deviations, with one state vector element per line. For binary
+      mode, a binary file with similar spatial dimensions as the
+      input cube, but a number of channels equal to the state vector
+      size and one marginal standard deviation per channel. If you
+      desire the full covariance, use the matrix "S\_hat" embedded
+      in the "data\_dump\_file" above.
+    - **estimated\_state\_file**: (optional) Posterior predicted
+      state vector. In text mode, a single column ASCII-formatted
+      file containing one state vector element per line. For binary
+      mode, a binary file with similar spatial dimensions as the
+      input cube, but a number of channels equal to the state vector
+      size and one state vector element per channel. Similar to the
+      vector "x" embedded in the "data\_dump\_file" above.
+    - **plot\_directory**: (optional) A path to a directory that, if
+      specified, will fill with diagnostic images showing radiance
+      fits and reflectance retrievals - one per iteration.
