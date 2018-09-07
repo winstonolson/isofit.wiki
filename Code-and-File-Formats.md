@@ -204,3 +204,32 @@ They generally follow UNIX-like file path conventions.
         number of instrument bands, "columns", the number of pushbroom
         columns, and "covariances", a three-dimensional array of
         covariances sized \[columns x bands x bands\].
+
+    - **surface**: (optional) Constant surface, one of several surface
+      model options.
+        
+      - **surface\_file**: The basic surface model represents the
+        Lambertian-equivalent Hemispherical Directed Reflectance
+        Function (HRDF) as a single spectrum, with no free
+        parameters (i.e. no surface parameters in the state vector).
+        This is useful for simulations with the "simulation mode"
+        described above, or for retrieving atmospheric parameters
+        over a known surface. A two-column space delimited ASCII
+        text file with columns representing wavelength (in
+        nanometers) and reflectance.
+
+    - **multicomponent\_surface**: (optional) A surface model composed
+        of one or more multivariate Gaussian components. The reflectance
+        measurement for each channel is a separate element in the surface
+        state vector, so there is one free parameter in the retrieval
+        associated with each instrument channel. For more information on
+        the multicomponent surface option, see the chapter on surfmodel.py
+        below - this is the utility we use to generate the model. In
+        brief, it represents the surface prior as a collection of
+        multivariate Gaussian means and covariance matrices. During each
+        retrieval iteration, it selects the component closest to the
+        current state to serve as the prior.
+        
+      - **surface\_file**: The file containing surface model
+      information. We construct these models using the utility
+      "surfmodel.py", described below.
