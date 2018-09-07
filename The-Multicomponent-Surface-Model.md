@@ -88,7 +88,7 @@ dictionary that contains the following:
         degree of regularization, restricting the prior flexibility in
         the surface in areas of critical atmospehric information. The
         dictionary always contains three key-value pairs:
-    >
+
         -   **interval**: A two-element list of numbers, the
             beginning and end wavelengths of the range.
         -   **regularizer**: A regularization value added to the
@@ -103,7 +103,7 @@ dictionary that contains the following:
             former, off-diagonal elements are estimated directly
             from the data. If the latter, off-diagonal elements are
             set to zero.
-    >
+			
 Model Definition Files
 ----------------------
 
